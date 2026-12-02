@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AZIR · Unit 5 Exam</title>
+<style>
+:root{--bg:#06161c;--card:#0d2a33;--line:#1f5360;--teal:#2dd4bf;--yel:#facc15;--tx:#e8f3f4;--mut:#8fb0b6;--ok:#34d399;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#0f4a52 0,var(--bg) 45%);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+.logo{font-weight:900;font-size:30px;letter-spacing:3px;background:linear-gradient(90deg,var(--teal),var(--yel));-webkit-background-clip:text;color:transparent}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h1{font-size:21px;margin:4px 0}h2{font-size:16px;margin:0 0 6px}
+input[type=text]{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:#06232b;color:var(--tx);font-size:16px}
+button{font:inherit;cursor:pointer}.btn{background:linear-gradient(90deg,var(--teal),var(--yel));color:#04242a;font-weight:800;border:0;border-radius:12px;padding:13px 22px;font-size:16px}
+.btn.alt{background:transparent;color:var(--tx);border:1.5px solid var(--line)}
+.pass{background:#08222a;border-left:4px solid var(--yel);padding:10px 12px;border-radius:8px;color:#d4e6e8;font-size:15px;margin-bottom:10px}
+.q{font-weight:700;margin:0 0 8px}.num{display:inline-block;background:var(--yel);color:#04242a;border-radius:8px;padding:0 8px;margin-right:6px}
+label.o{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+label.o.sel{border-color:var(--teal);background:#0a3a42}
+label.o.ok{border-color:var(--ok);background:#0b3b2c}label.o.bad{border-color:var(--bad);background:#43181a}
+.top{position:sticky;top:0;z-index:5;background:#06161ce6;backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1.5px solid var(--line)}
+.timer{font-weight:800;color:var(--yel);font-variant-numeric:tabular-nums}
+.prog{font-size:13px;color:var(--mut)}
+.exp{margin-top:6px;color:var(--mut);font-size:14px}
+.foot{text-align:center;color:var(--teal);font-style:italic;margin:26px 0 0;font-weight:600}
+.score{font-size:46px;font-weight:900;color:var(--yel)}
+.hide{display:none}
+</style></head><body>
+<div class="top"><span class="logo" style="font-size:20px">AZIR</span><span class="prog" id="prog"></span><span class="timer" id="timer"></span></div>
+<div class="wrap">
+<div id="start"><div class="card"><div class="logo">AZIR</div><h1 id="t"></h1>
+<p id="meta" style="color:var(--mut);margin:2px 0 12px"></p>
+<label for="nm"><b>Your name</b></label><input type="text" id="nm" placeholder="Write your full name" autocomplete="name">
+<p style="color:var(--mut);font-size:14px">Choose one answer for each question. You can change answers before you submit. Don't close the page.</p>
+<button class="btn" id="go">Start exam</button></div></div>
+<div id="exam" class="hide"></div>
+<div id="res" class="hide"></div>
+<p class="foot">Be The Best One or NONE &nbsp;·&nbsp; No Aly no Fun</p>
+</div>
+<script>
+const D={"title": "Third Year Prep - Unit 5 Design Thinking (Test A)", "minutes": 120, "passages": ["Designers are everyday problem-solvers. Mona is a grade nine student who loves design. One day, she noticed that her classmates were always late for class because they forgot their timetables. First, she talked to ten students to understand their problem. Next, she brainstormed many ideas and chose a practical one: a small colourful timetable card for every desk. Then she made a simple prototype from paper and gave it to her friends. After one week, she asked them what they thought. Most of them said the card was useful, but a few wanted a bigger size. Finally, Mona improved her design and made it bigger. She learned that a good designer listens carefully to people and never stops improving her ideas.", "At the end of the school year, Zeina looked around the garden and smiled. It started with just an idea. Now it was a real space, full of green plants, colors, and life. But the biggest change wasn't in the garden. It was in the students. Students were now more careful with the school. They threw less trash on the ground and showed more respect for the environment. Nancy discovered a love for growing food and wanted to study agriculture. Amal, who had almost quit, became one of the most dedicated gardeners. Zeina realized something important: being honest with others and with yourself helps people trust you. She had always talked about her limits and didn't pretend to be perfect. That made her a better leader."], "qs": [{"q": "Ali is very ___ to his studies. He never misses a lesson.", "c": ["lazy", "dedicated", "late", "angry"], "a": 1, "e": "\"Dedicated\" means giving a lot of time and effort to something.", "p": null}, {"q": "The designer made a simple ___ to test her idea.", "c": ["prototype", "schedule", "comfort", "relationship"], "a": 0, "e": "A prototype is a simple model of a design that you test.", "p": null}, {"q": "{{Practical}} means ___", "c": ["useless", "crazy", "useful", "stylish"], "a": 2, "e": "Practical means effective, suitable and useful.", "p": null}, {"q": "He was unhappy at work, so he decided to ___ his job.", "c": ["join", "enjoy", "build", "quit"], "a": 3, "e": "To quit means to leave a job or stop doing something.", "p": null}, {"q": "I ___ my best friend. I always tell her my secrets.", "c": ["blame", "trust", "copy", "teach"], "a": 1, "e": "You tell secrets to people you trust.", "p": null}, {"q": "What problem did Mona notice?", "c": ["Students had no pencils", "Students forgot their timetables", "Students didn't like school", "Students were not clever"], "a": 1, "e": "The text says her classmates were late because they forgot their timetables.", "p": 0}, {"q": "Mona made her prototype from ___", "c": ["wood", "metal", "paper", "plastic"], "a": 2, "e": "\"Then she made a simple prototype from paper.\"", "p": 0}, {"q": "What did Mona do to understand her classmates' problem?", "c": ["She talked to ten students.", "She drew a school map.", "She asked her teacher to solve it.", "She bought new timetables."], "a": 0, "e": "\"First, she talked to ten students to understand their problem.\"", "p": 0}, {"q": "Why did Mona make her design bigger?", "c": ["Because the teacher asked her to.", "Because a few students wanted a bigger size.", "Because paper was cheap.", "Because nobody liked the card."], "a": 1, "e": "A few students wanted a bigger size, so she improved the design.", "p": 0}, {"q": "How did Mona know that her idea was useful?", "c": ["She read it in a book.", "She won a prize.", "She asked her friends after one week and most said it was useful.", "Her mother told her."], "a": 2, "e": "She tested the prototype for a week and asked for feedback.", "p": 0}, {"q": "What did Mona learn at the end?", "c": ["Designers should work alone.", "A good designer listens carefully and keeps improving her ideas.", "Prototypes are not important.", "Big designs are always better."], "a": 1, "e": "This is the last sentence of the passage.", "p": 0}, {"q": "Nancy discovered a love for growing food and wanted to study ___", "c": ["art", "agriculture", "music", "trade"], "a": 1, "e": "Agriculture is the field of growing food.", "p": 1}, {"q": "Amal, who had almost quit, became one of the most ___ gardeners.", "c": ["lazy", "careless", "dedicated", "afraid"], "a": 2, "e": "She even came early to water the plants, so she was dedicated.", "p": 1}, {"q": "What did Zeina realize about honesty?", "c": ["It makes people trust you and makes you a better leader.", "It is not important in a team.", "It makes people angry.", "It is only needed in exams."], "a": 0, "e": "Being honest with others and yourself helps people trust you.", "p": 1}, {"q": "How did the garden project change the students?", "c": ["They became lazier.", "They stopped going to school.", "They were more careful with the school and showed more respect for the environment.", "They forgot about the garden."], "a": 2, "e": "The biggest change was in the students, not only in the garden.", "p": 1}, {"q": "Choose the correct rewrite of: You must not give up. (Never)", "c": ["Never give up.", "Never to give up.", "Never giving up.", "You never give up."], "a": 0, "e": "\"Never\" + base verb gives a strong negative imperative.", "p": null}, {"q": "Choose the correct rewrite of: You should not be late for the sprint. (Don't)", "c": ["Don't to be late for the sprint.", "Don't late for the sprint.", "Don't be late for the sprint.", "Not be late for the sprint."], "a": 2, "e": "Negative imperative = Don't + base verb.", "p": null}, {"q": "Choose the correct rewrite of: At the end, test your prototype with real users. (Finally)", "c": ["Finally, test your prototype with real users.", "Finally, to test your prototype with real users.", "Finally, testing your prototype with real users.", "Finally, you test your prototype with real users."], "a": 0, "e": "The sequence adverb \"Finally,\" is followed by an imperative.", "p": null}, {"q": "Never ___ up on your ideas.", "c": ["gives", "giving", "to give", "give"], "a": 3, "e": "After \"Never\" in an imperative we use the base form.", "p": null}, {"q": "Please ___ carefully to the instructions.", "c": ["listening", "listen", "listens", "to listen"], "a": 1, "e": "Positive imperative uses the base form of the verb.", "p": null}, {"q": "Never ___ late for class.", "c": ["be", "is", "being", "been"], "a": 0, "e": "\"Never\" + base form: Never be late.", "p": null}, {"q": "Nour and Adam are talking about a school design project. Nour: Hi Adam, what are you making? Adam: ___", "c": ["I'm making a prototype of a lighter school bag.", "Yes, I do.", "At the bus station.", "Because I was tired."], "a": 0, "e": "The question asks what he is making, so the answer names the project.", "p": null}, {"q": "Adam: I'm making a prototype of a lighter school bag. Nour: ___ Adam: Because many students have heavy bags.", "c": ["Where is your bag?", "Why did you choose this idea?", "Who is your teacher?", "When is the break?"], "a": 1, "e": "Adam gives a reason with \"Because\", so Nour asked \"Why\".", "p": null}, {"q": "Adam: Because many students have heavy bags. Nour: ___ Adam: We will ask some students to use it for a week.", "c": ["What is your name?", "How old is the bag?", "How will you test it?", "Who made it?"], "a": 2, "e": "He explains how they will test it, so the question is \"How will you test it?\"", "p": null}, {"q": "Adam: We will ask some students to use it for a week. Nour: ___", "c": ["No, thank you.", "That sounds practical. Good luck!", "I am hungry.", "It was yesterday."], "a": 1, "e": "A polite, suitable reply to a plan.", "p": null}]};
+const $=s=>document.querySelector(s);
+$('#t').textContent=D.title;$('#meta').textContent=D.qs.length+' questions · '+D.minutes+' minutes · '+D.qs.length+' marks';
+const KEY='azir-u5-exam-v1';
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order=D.qs.map(q=>shuffle([0,1,2,3])); // choice order per question
+let ans=D.qs.map(()=>-1),name='',endAt=0,done=false,tick=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({order,ans,name,endAt,done}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.order&&s.order.length===D.qs.length){order=s.order;ans=s.ans;name=s.name;endAt=s.endAt;done=s.done;return true}}catch(e){}return false}
+function build(){
+ let h='',lastP=null;
+ D.qs.forEach((q,i)=>{
+  if(q.p!==null&&q.p!==lastP){h+='<div class="card"><h2>📖 Read the text</h2><div class="pass">'+esc(D.passages[q.p])+'</div></div>'}
+  lastP=q.p;
+  h+='<div class="card" id="c'+i+'"><p class="q"><span class="num">'+(i+1)+'</span>'+fmt(q.q)+'</p>';
+  order[i].forEach((ci,k)=>{h+='<label class="o" id="o'+i+'_'+k+'"><input type="radio" name="q'+i+'" value="'+ci+'" style="margin-top:5px"><span>'+esc(q.c[ci])+'</span></label>'});
+  h+='<div class="exp hide" id="e'+i+'"></div></div>';
+ });
+ h+='<div class="card"><button class="btn" id="sub">Submit exam</button></div>';
+ $('#exam').innerHTML=h;
+ D.qs.forEach((q,i)=>{order[i].forEach((ci,k)=>{const el=$('#o'+i+'_'+k);const inp=el.querySelector('input');if(ans[i]===ci){inp.checked=true;el.classList.add('sel')}
+  inp.onchange=()=>{if(done)return;ans[i]=ci;order[i].forEach((c2,k2)=>$('#o'+i+'_'+k2).classList.toggle('sel',c2===ci));save();prog()}})});
+ $('#sub').onclick=()=>{const un=ans.filter(a=>a<0).length;if(un&&!confirm('You left '+un+' question(s) unanswered. Submit anyway?'))return;finish()};
+ prog()}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function fmt(s){return esc(s).replace(/\{\{(.*?)\}\}/g,'<u>$1</u>')}
+function prog(){$('#prog').textContent=ans.filter(a=>a>=0).length+'/'+D.qs.length+' answered'}
+function timer(){if(!D.minutes)return;const r=Math.max(0,endAt-Date.now());const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);$('#timer').textContent=m+':'+String(s).padStart(2,'0');if(r<=0&&!done)finish()}
+function start(){name=$('#nm').value.trim();if(!name){$('#nm').focus();$('#nm').style.borderColor='#f87171';return}
+ endAt=Date.now()+D.minutes*60000;save();show()}
+function show(){$('#start').classList.add('hide');$('#exam').classList.remove('hide');build();if(D.minutes){timer();tick=setInterval(timer,1000)}if(done)finish(true)}
+function finish(restore){done=true;clearInterval(tick);save();let sc=0;
+ D.qs.forEach((q,i)=>{const ok=ans[i]===q.a;if(ok)sc++;
+  order[i].forEach((ci,k)=>{const el=$('#o'+i+'_'+k);el.classList.remove('sel');el.querySelector('input').disabled=true;if(ci===q.a)el.classList.add('ok');else if(ci===ans[i])el.classList.add('bad')});
+  const e=$('#e'+i);e.classList.remove('hide');e.innerHTML=(ok?'✅ Correct. ':ans[i]<0?'⚠️ No answer. ':'❌ Wrong. ')+'<b>Answer: '+esc(q.c[q.a])+'</b><br>'+esc(q.e)});
+ const pc=Math.round(sc/D.qs.length*100);
+ $('#res').innerHTML='<div class="card" style="text-align:center"><div class="logo">AZIR</div><h1>'+esc(name)+'</h1><div class="score">'+sc+' / '+D.qs.length+'</div><p>'+pc+'% · '+esc(D.title)+'</p><p style="color:var(--mut)">'+new Date().toLocaleString()+'</p><p><b>Take a screenshot of this screen and send it to Sir Aly.</b></p><button class="btn alt" id="rv">See my answers</button> <button class="btn" id="nw">New attempt</button></div>';
+ $('#res').classList.remove('hide');$('#sub').classList.add('hide');$('#timer').textContent='';
+ $('#rv').onclick=()=>{$('#res').classList.add('hide');$('#exam').scrollIntoView();document.querySelector('#c0').scrollIntoView()};
+ $('#nw').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+ window.scrollTo(0,0)}
+$('#go').onclick=start;
+if(load()&&name&&endAt)show();
+</script></body></html>
